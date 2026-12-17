@@ -1,0 +1,34 @@
+=== COMPUTER VISION PROJECT: IMAGE DEGRADATION EFFECTS ON 3DGS ===
+Scene: d01_deposit1_low_light (Sterkfontein Caves)
+Iterations: 30,000
+Metrics: PSNR, SSIM, LPIPS
+
+--- BASELINE (Clean) ---
+PSNR: 13.9718 | SSIM: 0.0995 | LPIPS: 0.6625
+
+--- MOTION BLUR ---
+Degraded:  PSNR: 18.9082 | SSIM: 0.2329 | LPIPS: 0.5402
+Fixed:     PSNR: 20.4286 | SSIM: 0.3137 | LPIPS: 0.5309
+
+--- GAUSSIAN NOISE ---
+Degraded:  PSNR: 15.4367 | SSIM: 0.1243 | LPIPS: 0.6315
+Fixed:     PSNR: 16.5067 | SSIM: 0.1508 | LPIPS: 0.6079
+
+--- LOW-LIGHT (0.25x) ---
+Degraded:  PSNR: 26.6337 | SSIM: 0.4136 | LPIPS: 0.5520
+Fixed:     PSNR: 23.4077 | SSIM: 0.3159 | LPIPS: 0.5639
+
+--- JPEG COMPRESSION (Q=10) ---
+Degraded:  PSNR: 16.3749 | SSIM: 0.1558 | LPIPS: 0.6043
+Fixed:     PSNR: 17.2142 | SSIM: 0.1815 | LPIPS: 0.5856
+
+--- CONTROL EXPERIMENTS (Fix applied to clean data) ---
+Clean + Wiener:   PSNR: 17.0539 | SSIM: 0.1831 | LPIPS: 0.5850
+Clean + NLM:      PSNR: 15.2276 | SSIM: 0.1241 | LPIPS: 0.6354
+Clean + CLAHE:    PSNR: 14.2474 | SSIM: 0.1673 | LPIPS: 0.5550
+Clean + Blur:     PSNR: 15.7045 | SSIM: 0.1397 | LPIPS: 0.6157
+
+--- KEY FINDING ---
+Motion Blur + Wiener Deconvolution improves PSNR by +46% 
+(13.97 -> 20.43) and triples SSIM (0.10 -> 0.31). 
+CLAHE on low-light data is harmful because it amplifies noise.

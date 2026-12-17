@@ -1,0 +1,4 @@
+Dataset: Sterkfontein Caves (Brown University, ECCV 2026)
+Download: https://visual.cs.brown.edu/sterkfontein
+Scene used: d01_deposit1_low_light
+Preprocessing: colmap image_undistorter (SIMPLE_RADIAL -> PINHOLE)
